@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>
+        {% if username %}{{ username }} — GitHub Explorer{% else %}Error{% endif %}
+    </title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 0 20px;
+            background: #f6f8fa;
+            color: #24292e;
+        }
+        a { color: #0366d6; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: white;
+            padding: 20px;
+            border: 1px solid #e1e4e8;
+            border-radius: 6px;
+            margin-bottom: 30px;
+        }
+        .profile-header img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 2px solid #e1e4e8;
+        }
+        .stats span {
+            display: inline-block;
+            margin-right: 20px;
+            font-size: 14px;
+            color: #586069;
+        }
+        .stats strong { color: #24292e; font-size: 18px; }
+
+        .repo-list { list-style: none; padding: 0; }
+        .repo-list li {
+            background: white;
+            border: 1px solid #e1e4e8;
+            border-radius: 6px;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .repo-name { font-weight: bold; }
+        .stars { color: #f9a825; font-size: 14px; }
+
+        .error-box {
+            background: #ffeef0;
+            border: 1px solid #f97583;
+            border-radius: 6px;
+            padding: 16px;
+            color: #86181d;
+        }
+        .back-link { margin-bottom: 20px; display: block; }
+    </style>
+</head>
+<body>
+
+    <a class="back-link" href="/">← Search again</a>
+
+    {% if error %}
+        <div class="error-box">
+            <strong>Error:</strong> {{ error }}
+        </div>
+    {% else %}
+        <div class="profile-header">
+            <img src="{{ avatar_url }}" alt="{{ username }}'s avatar">
+            <div>
+                <h2 style="margin: 0 0 6px 0;">
+                    {{ name|default:username }}
+                    {% if name %}<small style="color:#586069; font-weight:normal;">@{{ username }}</small>{% endif %}
+                </h2>
+                <div class="stats">
+                    <span><strong>{{ public_repos }}</strong> Repositories</span>
+                    <span><strong>{{ followers }}</strong> Followers</span>
+                </div>
+            </div>
+        </div>
+
+        <h3>Repositories (sorted by stars)</h3>
+
+        {% if repos %}
+            <ul class="repo-list">
+                {% for repo in repos %}
+                <li>
+                    <span class="repo-name">{{ repo.name }}</span>
+                    <span class="stars">★ {{ repo.stargazers_count }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>This user has no public repositories.</p>
+        {% endif %}
+
+    {% endif %}
+
+</body>
+</html>

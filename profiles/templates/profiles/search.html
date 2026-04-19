@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GitHub Explorer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 80px auto;
+            padding: 0 20px;
+            background: #f6f8fa;
+            color: #24292e;
+        }
+        h1 { color: #0366d6; }
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            margin-top: 10px;
+            padding: 10px 20px;
+            font-size: 16px;
+            background: #0366d6;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover { background: #0256b9; }
+    </style>
+</head>
+<body>
+    <h1>GitHub Explorer</h1>
+    <p>Enter a GitHub username to see their profile and repositories.</p>
+
+    <form method="POST" action="">
+        {% csrf_token %}
+        <input type="text" name="username" placeholder="type in profile you want to search" required autofocus>
+        <br>
+        <button type="submit">Search</button>
+    </form>
+</body>
+</html>
